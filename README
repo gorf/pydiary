@@ -1,4 +1,5 @@
 PyDiary README
+==============
 
 PyDiary是一个基于Python和Django开发的个人blog系统（至少暂时是这样:)）,本系统实现了blog的基本功能。支持皮肤，tag等blog的特性。并且集成了一个todo项目，用来管理你的待办事项。
 PyDiary fork自Pylogs。
@@ -18,8 +19,8 @@ Pylogs官方演示:   http://pylogs.cn
 
 
 PyDiary 使用了以下模块和框架，在以下版本运行正常：
-Python 2.6.2                       http://www.python.org
-Django 1.1.2                       http://www.djangoproject.org
+Python 2.6.2 / 2.7                  http://www.python.org
+Django 1.1.2 / 1.5.x               http://www.djangoproject.org
 PIL(Python Imaging Library 1.1.6)  http://www.pythonware.com/products/pil/
 jQuery 1.2.3                       http://jquery.com
 
@@ -35,3 +36,22 @@ jQuery 1.2.3                       http://jquery.com
 如果用到发表评论验证码功能，则需要安装PIL1.1.6。
 
 如果你在安装过程中遇到问题，请到http://groups.google.com/group/pydiary中提出。
+
+
+= 维护记录（gentoogle.com）=
+
+## 2026-08-07 主页异常修复
+
+现象：
+1. 「Latest Posts / Latest Comments / Popular Posts」三块白框为空
+2. 侧栏出现「Adobe Flash Player 已不再受支持」灰块，以及大量失效外挂
+3. 静态资源 URL 出现双斜杠（如 `/media//js/...`）
+
+原因与处理：
+1. `templates/themes/techicon/blog/tags/` 下存在空的 `recent_posts.html`、`recent_comments.html`、`related_posts.html`，覆盖了通用模板，导致 inclusion tag 渲染为空。已补全这三份模板内容。
+2. 从 `base.html` 中移除已失效的外挂：Google AdSense(http)、Google+、无觅、Google Reader、Picasa Flash 相册、豆瓣徽章、VWO。搜索改为 HTTPS 的 Google 站内搜索。
+3. `media_url` / `theme_media_url` 去掉尾部斜杠，避免 `/media//...`。
+4. 加固 `substring` 过滤器，避免空值或短字符串越界；Python 2 文件需 `# -*- coding: utf-8 -*-`。
+5. 收窄顶部三栏宽度，避免撑出横向滚动条。
+
+部署后需重启 FastCGI：`sudo /etc/init.d/django-fgci restart`

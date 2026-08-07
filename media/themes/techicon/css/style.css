@@ -11,15 +11,15 @@ h2{font-size:16px; font-weight:lighter; line-height:2em;}
 #header h2{color:#CCCCCC; padding-top:15px; font-weight:lighter;}
 #header h1 a {font-size:40px; color:#FFFFFF; text-decoration:none; font-weight:lighter;}
 #header h1 a:hover {font-size:40px; color: #CCCCCC; text-decoration:none; font-weight:lighter;}
-#recent {width:1000px; height:160px; margin:auto; background-color:#B5C3D3;}
+#recent {width:1000px; height:160px; margin:auto; background-color:#B5C3D3; overflow:hidden;}
 #titles {padding-left:10px; padding-right:10px; padding-top:5px; height:25px;}
 #title1 {float:left;}
 #title2 {float:left; padding-left:252px;}
 #title3 {float:left; padding-left:220px;}
 #values {padding-left:10px; padding-right:10px;  font-size:11px; }
-#value1 {float:left; background-color:#FFFFFF; width:300px; height:100px;padding:10px;}
-#value2 {float:left; background-color:#FFFFFF; width:300px; height:100px; padding:10px; margin-left:10px;}
-#value3 {float:left; background-color:#FFFFFF; width:300px; height:100px; padding:10px; margin-left:10px;}
+#value1 {float:left; background-color:#FFFFFF; width:290px; height:100px;padding:10px; overflow:hidden;}
+#value2 {float:left; background-color:#FFFFFF; width:290px; height:100px; padding:10px; margin-left:10px; overflow:hidden;}
+#value3 {float:left; background-color:#FFFFFF; width:290px; height:100px; padding:10px; margin-left:10px; overflow:hidden;}
 #main {padding:12px; margin:auto;}
 h2 a:link,h2 a:visited{ font-size:26px; color: #003366; text-decoration:none;}
 h2 a:hover{color: #000000;}
@@ -41,11 +41,11 @@ a:hover{color:#000000;text-decoration:underline;}
 
 /**************** Navigation *********************/
 #navigation{height:30px;}
-#menu{padding:5px; }
-#menu li{display:inline;list-style:none;}
-.page_item a:link, .page_item a:visited{color: #3333333; padding:8px;}
+#menu,#mainmenu{padding:5px; margin:0; list-style:none;}
+#menu li,#mainmenu li{display:inline;list-style:none;}
+.page_item a:link, .page_item a:visited{color: #333333; padding:8px;}
 .page_item a:hover{ text-decoration:none; border-top:2px #0f0 solid; background-color:#FFFFDD;}
-.current_page_item a:link, .current_page_item a:visited{color:#3333333;text-decoration:none;padding:8px;}
+.current_page_item a:link, .current_page_item a:visited{color:#333333;text-decoration:none;padding:8px;}
 .current_page_item a:hover {text-decoration:none; border-top:2px #0f0 solid;}
 
 /**************** Sidebars *********************/
@@ -102,8 +102,11 @@ a img { border: none; }
 img.centered{display:block;margin-left:auto;margin-right:auto;}
 img.alignright{display:inline;margin:0 0 2px 7px;padding:4px;}
 img.alignleft{display:inline;margin:0 7px 2px 0;padding:4px;}
-pre {border: solid 1px #9a9a9a;color: blue;margin: 10px;padding:10px;background: #f3f2ed}
-code {font-size:1.0em;color: #000}
+pre {border: solid 1px #9a9a9a;color: #222;margin: 10px;padding:10px;background: #f3f2ed}
+code {font-size:1.0em;color: #222}
+.dp-highlighter { color: #222; }
+.dp-highlighter .tools { color: #666; }
+.dp-highlighter .tools a { color: #555; }
 
 /**************** Comments *********************/
 #comments{margin-top:1em;clear:both;}

@@ -73,13 +73,13 @@ def get_theme_name():
 
 def media_url():
     """
-    Returns the common media url
+    Returns the common media url (no trailing slash, so "{{ media }}/js/x.js" is safe)
     """
     try:
         from django.conf import settings
     except ImportError:
         return ''
-    return settings.MEDIA_URL
+    return settings.MEDIA_URL.rstrip('/')
 media_url = register.simple_tag(media_url)
 
 
@@ -91,7 +91,7 @@ def theme_media_url():
         from django.conf import settings
     except ImportError:
         return ''
-    return settings.MEDIA_URL + '/themes/'+ get_theme_name()
+    return settings.MEDIA_URL.rstrip('/') + '/themes/' + get_theme_name()
 register.simple_tag(theme_media_url)
 
 def theme_template_url():
