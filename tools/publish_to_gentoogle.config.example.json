@@ -1,0 +1,10 @@
+{
+  "endpoint": "https://gentoogle.com/rpc/",
+  "username": "你的后台用户名",
+  "password": "你的后台密码",
+  "default_category": "",
+  "default_tags": "",
+  "category_map": {
+    "刘清聊投资品人生": "财经"
+  }
+}

@@ -20,6 +20,9 @@ TIME_ZONE = 'Asia/Chongqing'
 LANGUAGE_CODE = 'zh-cn'
 SITE_ID = 1
 USE_I18N = True
+LOCALE_PATHS = (
+    path.join(path.dirname(__file__), '../locale'),
+)
 FORCE_SCRIPT_NAME = ''
 
 MEDIA_ROOT = path.join(path.dirname(__file__),'../media')

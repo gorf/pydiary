@@ -5,3 +5,4 @@
 *.py~
 *.swp
 pydiary/settings.py
+tools/publish_to_gentoogle.config.json

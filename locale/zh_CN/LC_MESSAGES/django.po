@@ -221,11 +221,11 @@ msgstr "作者"
 
 #: blog/models.py:200 templates/blog/comment_form.html:16
 msgid "Email"
-msgstr "Email"
+msgstr "电子邮箱"
 
 #: blog/models.py:201 blog/models.py:242 templates/blog/comment_form.html:22
 msgid "URL"
-msgstr "URL"
+msgstr "网址"
 
 #: blog/models.py:203
 msgid "IP"
@@ -398,7 +398,7 @@ msgstr "Feeds"
 
 #: templates/themes/beijing2008/base.html:87
 msgid "Menu"
-msgstr "Menu"
+msgstr "菜单"
 
 #: templates/themes/beijing2008/base.html:91
 #: templates/themes/techicon/blog/list.html:9
@@ -590,6 +590,15 @@ msgstr "Todo任务"
 #: todo/models.py:52
 msgid "Todo Tasks"
 msgstr "Todo任务"
+
+msgid "Meta"
+msgstr "关于"
+
+msgid "Admin"
+msgstr "管理"
+
+msgid "Login"
+msgstr "登录"
 
 #, fuzzy
 #~ msgid "PyDiary: Latest Posts"

@@ -62,11 +62,11 @@ Dependencies:
 
 import markdown, re
 
-# Global vars
-FENCED_BLOCK_RE = re.compile( \
-    r'(?P<fence>^~{3,})[ ]*(\{?\.(?P<lang>[a-zA-Z0-9_-]*)\}?)?[ ]*\n(?P<code>.*?)(?P=fence)[ ]*$', 
-    re.MULTILINE|re.DOTALL
-    )
+# Support both ```python and ~~~{.python} / ~~~python styles (Obsidian uses backticks)
+FENCED_BLOCK_RE = re.compile(
+    r'(?P<fence>^(?:~{3,}|`{3,}))[ ]*(?:\{?\.?(?P<lang>[a-zA-Z0-9_+-]*)\}?)?[ ]*\n(?P<code>.*?)(?P=fence)[ ]*$',
+    re.MULTILINE | re.DOTALL
+)
 CODE_WRAP = '<pre><code%s>%s</code></pre>'
 LANG_TAG = ' class="%s"'
 
@@ -76,13 +76,13 @@ class FencedCodeExtension(markdown.Extension):
     def extendMarkdown(self, md, md_globals):
         """ Add FencedBlockPreprocessor to the Markdown instance. """
 
-        md.preprocessors.add('fenced_code_block', 
-                                 FencedBlockPreprocessor(md), 
+        md.preprocessors.add('fenced_code_block',
+                                 FencedBlockPreprocessor(md),
                                  "_begin")
 
 
 class FencedBlockPreprocessor(markdown.preprocessors.Preprocessor):
-    
+
     def run(self, lines):
         """ Match and store Fenced Code Blocks in the HtmlStash. """
         text = "\n".join(lines)
@@ -94,7 +94,7 @@ class FencedBlockPreprocessor(markdown.preprocessors.Preprocessor):
                     lang = LANG_TAG % m.group('lang')
                 code = CODE_WRAP % (lang, self._escape(m.group('code')))
                 placeholder = self.markdown.htmlStash.store(code, safe=True)
-                text = '%s\n%s\n%s'% (text[:m.start()], placeholder, text[m.end():])
+                text = '%s\n%s\n%s' % (text[:m.start()], placeholder, text[m.end():])
             else:
                 break
         return text.split("\n")

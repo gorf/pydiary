@@ -53,5 +53,89 @@ jQuery 1.2.3                       http://jquery.com
 3. `media_url` / `theme_media_url` 去掉尾部斜杠，避免 `/media//...`。
 4. 加固 `substring` 过滤器，避免空值或短字符串越界；Python 2 文件需 `# -*- coding: utf-8 -*-`。
 5. 收窄顶部三栏宽度，避免撑出横向滚动条。
+6. 页面背景由纯黑改为浅灰蓝 `#E8EEF4`。
+7. 宽屏布局：内容区改为最高 1280/1400px 弹性宽度；主栏+侧栏用 flex；顶部三栏等分；窄屏自动单列。
 
-部署后需重启 FastCGI：`sudo /etc/init.d/django-fgci restart`
+部署后需重启 FastCGI：`sudo /etc/init.d/django-fgci restart`（仅改 CSS 时刷新浏览器即可）
+
+
+## 从 Obsidian 发布到本站（推荐）
+
+博客支持 **Markdown**，发布后会渲染成排版友好的网页（标题、列表、代码块、表格、引用等）。
+
+### 方式 A：Obsidian 一键按钮（推荐）
+
+以下两个库都已安装本地插件「发布到 Gentoogle」：
+- `Documents\gorf_obsidian`
+- `Sync\观行公共`
+
+
+1. **重启 Obsidian**（或关掉再开），让插件生效。
+2. 打开任意一篇 `.md` 笔记。
+3. 点左侧边栏的 **上传云** 图标，或按快捷键 **Ctrl+Shift+G**。
+4. 右下角会弹出「发布成功」提示。
+
+也可以：命令面板搜「发布到 Gentoogle」；或在文件列表里对笔记右键 →「发布到 Gentoogle」。
+
+插件设置（设置 → 社区插件 → 发布到 Gentoogle）：
+- Python 路径：一般填完整路径 `C:\Python313\python.exe`
+- 脚本路径：指向本仓库 `tools/publish_to_gentoogle.py`
+- 默认分类：笔记没写分类时的后备（如 `财经`）
+- 默认发草稿：可按需开启
+
+会自动上传文中本地图片（Markdown / Obsidian ![[]]），并替换成线上地址。
+
+#### 怎么指定分类（重要）
+
+分类**不会再一律变成「日记」**。按下面优先级取：
+
+1. 笔记开头写 `分类: 财经`（推荐，最清楚）
+2. 或写 `category: 财经` / `categories: 财经,日记`
+3. 若只有 `栏目: 刘清聊投资品人生`，会按配置里的 `category_map` 自动映射成「财经」
+4. 再否则用插件「默认分类」或配置 `default_category`
+
+后台已有分类示例：日记、财经、linux、python、游记、诗词歌赋……  
+名字必须完全一致，否则挂不上。
+
+同一篇笔记若 front matter 里写了固定 `slug:`，再次点发布会**覆盖更新**该文，不会重复开新文。本地图片也会重新上传并更新链接。
+
+### 方式 B：命令行脚本
+
+1. 复制配置：
+   - `tools/publish_to_gentoogle.config.example.json`
+   - → `tools/publish_to_gentoogle.config.json`
+2. 填入后台用户名和密码（已为发布账号 `obsidian` 配好本地配置，勿提交到 git）。
+3. 发布一篇笔记：
+
+```powershell
+python tools/publish_to_gentoogle.py "D:\你的库\文章\某篇.md"
+```
+
+可选参数：
+- `--draft` 只存草稿
+- `--category linux` 指定分类（需后台已有同名分类）
+- `--tags "python,obsidian"` 标签
+
+笔记可用 YAML front matter：
+
+```yaml
+---
+title: 我的标题
+分类: 财经
+tags: python, linux
+slug: my-post
+---
+```
+
+也可继续写 `栏目: 刘清聊投资品人生`，并在 `publish_to_gentoogle.config.json` 的 `category_map` 里映射到博客分类。
+
+### 方式 C：Obsidian WordPress 插件（XML-RPC）
+
+1. 安装社区插件「WordPress」
+2. API 选 XML-RPC
+3. 站点地址填：`https://gentoogle.com/rpc/`
+4. 填后台用户名密码
+
+说明：该插件常会把 Markdown 转成 HTML 再上传；按钮/脚本方式会保留 Markdown 原文并由站点渲染。
+
+微信公众号仍用你现有 o2any 流程；博客用上面按钮即可。

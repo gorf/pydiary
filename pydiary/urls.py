@@ -9,12 +9,7 @@ from blog.models import Post
 
 admin.autodiscover()
 
-# Info for feeds.
-feed_dict = {    
-    'rss': feeds.RssLatestPosts,
-    'atom': feeds.AtomLatestPosts,
-    }
-info_dict = {    
+info_dict = {
     'queryset': Post.objects.all(),
     'date_field': 'pubdate',
 }
@@ -66,11 +61,12 @@ urlpatterns += patterns('todo.views',
 urlpatterns += patterns('',                        
                         url(r'^filemanager/(?P<p>.*)$','filemanager.views.index',name='filemanager'),                        
                         )
-#urls for feeds
+#urls for feeds（Django 1.5+ 用 Feed 实例，不再使用旧版 feed_dict）
 urlpatterns += patterns('',
-                        url(r'^feeds/(?P<url>.*)/$','django.contrib.syndication.views.Feed',
-                        {'feed_dict':feed_dict},name='feeds'),
-                        url(r'^rpc/$','blog.rpc.call',name='rpc'),
+                        url(r'^feeds/rss/$', feeds.RssLatestPosts(), name='feeds_rss'),
+                        url(r'^feeds/atom/$', feeds.AtomLatestPosts(), name='feeds_atom'),
+                        url(r'^feeds/(?P<url>rss|atom)/$', 'blog.feeds.feed_by_name', name='feeds'),
+                        url(r'^rpc/$', 'blog.rpc.call', name='rpc'),
                         )
 # urls for blog
 urlpatterns += patterns('blog.views',  
